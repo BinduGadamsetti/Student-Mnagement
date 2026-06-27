@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loadingAnimation" class="loading-animation">
+        <div class="spinner"></div>
+        <p>Loading Dashboard...</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduManage</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-section="students">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="#" class="nav-link" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="toggleSidebar" class="toggle-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button id="mobileMenuToggle" class="mobile-menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+
+                <div class="navbar-center">
+                    <span id="currentDate" class="current-date"></span>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="admin-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4A90E2&color=fff" alt="Admin Profile" class="admin-avatar">
+                        <div class="admin-info">
+                            <p class="admin-name">Admin User</p>
+                            <p class="admin-role">Administrator</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <!-- Statistics Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Students</h3>
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <p class="stat-value" id="totalStudents">0</p>
+                        <p class="stat-label">All Registered Students</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Pass Students</h3>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <p class="stat-value" id="passStudents">0</p>
+                        <p class="stat-label">Marks ≥ 35</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Fail Students</h3>
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <p class="stat-value" id="failStudents">0</p>
+                        <p class="stat-label">Marks < 35</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Departments</h3>
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <p class="stat-value" id="totalDepartments">0</p>
+                        <p class="stat-label">Active Departments</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="section">
+                <div class="section-header">
+                    <h2>Student Management</h2>
+                    <button id="addStudentBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Student
+                    </button>
+                </div>
+
+                <!-- Student Form Modal -->
+                <div id="studentFormModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 id="formTitle">Add New Student</h2>
+                            <button class="close-btn" id="closeFormBtn">&times;</button>
+                        </div>
+
+                        <form id="studentForm" class="student-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentId">Student ID</label>
+                                    <input type="text" id="studentId" placeholder="Enter Student ID" required>
+                                    <span class="error-message" id="studentIdError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="studentName">Student Name</label>
+                                    <input type="text" id="studentName" placeholder="Enter Full Name" required>
+                                    <span class="error-message" id="studentNameError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentAge">Age</label>
+                                    <input type="number" id="studentAge" placeholder="Enter Age" min="15" required>
+                                    <span class="error-message" id="studentAgeError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="studentGender">Gender</label>
+                                    <select id="studentGender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span class="error-message" id="studentGenderError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentDepartment">Department</label>
+                                    <select id="studentDepartment" required>
+                                        <option value="">Select Department</option>
+                                        <option value="CSE">CSE - Computer Science</option>
+                                        <option value="ECE">ECE - Electronics</option>
+                                        <option value="EEE">EEE - Electrical</option>
+                                        <option value="Mechanical">Mechanical</option>
+                                        <option value="Civil">Civil</option>
+                                        <option value="BCA">BCA - Computer Applications</option>
+                                        <option value="MCA">MCA - Master Computer Applications</option>
+                                        <option value="MBA">MBA - Business Administration</option>
+                                    </select>
+                                    <span class="error-message" id="studentDepartmentError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="studentEmail">Email</label>
+                                    <input type="email" id="studentEmail" placeholder="Enter Email Address" required>
+                                    <span class="error-message" id="studentEmailError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentPhone">Phone Number</label>
+                                    <input type="tel" id="studentPhone" placeholder="Enter 10-digit Phone Number" required>
+                                    <span class="error-message" id="studentPhoneError"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="studentMarks">Marks</label>
+                                    <input type="number" id="studentMarks" placeholder="Enter Marks (0-100)" min="0" max="100" required>
+                                    <span class="error-message" id="studentMarksError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-buttons">
+                                <button type="submit" id="submitBtn" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Save Student
+                                </button>
+                                <button type="button" id="updateBtn" class="btn btn-success" style="display: none;">
+                                    <i class="fas fa-sync"></i> Update Student
+                                </button>
+                                <button type="reset" id="resetBtn" class="btn btn-secondary">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="search-filter-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search by Name or Student ID...">
+                    </div>
+
+                    <div class="filter-box">
+                        <label for="departmentFilter">Filter by Department:</label>
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                            <option value="CSE">CSE</option>
+                            <option value="ECE">ECE</option>
+                            <option value="EEE">EEE</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="BCA">BCA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="MBA">MBA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Students Table -->
+                <div class="table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Marks</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <tr class="empty-message">
+                                <td colspan="10">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No students found. Add your first student to get started!</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reports</h2>
+                </div>
+                <div class="reports-container">
+                    <div class="report-card">
+                        <h3><i class="fas fa-bar-chart"></i> Performance Analysis</h3>
+                        <p>Students performance overview based on their marks</p>
+                        <div id="performanceChart" class="chart-placeholder">
+                            <p>No data available yet</p>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3><i class="fas fa-pie-chart"></i> Department Distribution</h3>
+                        <p>Distribution of students across departments</p>
+                        <div id="departmentChart" class="chart-placeholder">
+                            <p>No data available yet</p>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <h3><i class="fas fa-graduation-cap"></i> Pass/Fail Ratio</h3>
+                        <p>Overall pass and fail student statistics</p>
+                        <div id="passFailChart" class="chart-placeholder">
+                            <p>No data available yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <div class="settings-item">
+                            <h3><i class="fas fa-database"></i> Data Management</h3>
+                            <p>Manage your student database</p>
+                            <button id="exportBtn" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                            <button id="importBtn" class="btn btn-secondary">
+                                <i class="fas fa-upload"></i> Import Data
+                            </button>
+                            <input type="file" id="fileInput" accept=".json" style="display: none;">
+                        </div>
+
+                        <hr>
+
+                        <div class="settings-item">
+                            <h3><i class="fas fa-trash"></i> Clear All Data</h3>
+                            <p>Remove all student records from the system</p>
+                            <button id="clearAllBtn" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Confirm Action</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirmationText"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmBtn" class="btn btn-danger">Delete</button>
+                <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
